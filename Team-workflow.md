@@ -33,7 +33,7 @@ These are rules **in principle**. GitHub doesn't hard-block the exceptions, but 
 
 | Rule | Exception, only in an emergency or other extenuating circumstances, or as a repository administrator |
 | --- | --- |
-| **The reviewer is not the assignee.** Someone other than the person doing the work reviews it | The assignee-reviewer comments `/self-approve <reason>` on the pull request. The reason is posted on the pull request, which gets the `rule exception` label, and the Review gate turns green. (`/self-approve` also helps when a reviewer opened the pull request for someone else: GitHub never lets whoever opened a pull request click *Approve* on it) |
+| **The reviewer is not the assignee.** Someone other than the person doing the work reviews it. (Who wrote the ticket or opened the pull request doesn't matter) | The assignee-reviewer comments `/self-approve <reason>` on the pull request. The reason is posted on the pull request, which gets the `rule exception` label, and the Review gate turns green |
 | **Work happens on branches; nobody pushes to `main` directly.** Every change goes ticket → branch → pull request → review | Push to `main` directly. The bot opens a `rule exception` issue listing the commits, assigned to you: reply with the reason, then close it. If it was a mistake, revert it through a normal ticket |
 | **The ticket's reviewer merges** | Someone else merges. The bot labels the pull request `merge rule broken` and leaves a reminder |
 
@@ -99,6 +99,11 @@ preview link, then **Review changes** →
 - **Request changes**: the ticket goes back to **In progress** and the assignee is told.
 - **Approve**: the ticket moves to **Reviewed**.
 
+> **Opened the pull request yourself?** GitHub hides the Approve button from
+> whoever opened a pull request. Comment **`/approve`** on the pull request
+> instead; it counts exactly the same. Both kinds of approval only count for the
+> latest commit, so new commits need a fresh approval.
+
 ### 6. Merge (reviewer)
 
 When **Checks** and **Review gate** are green, the reviewer clicks **Merge pull
@@ -129,7 +134,8 @@ On a **pull request** (exceptions only, see [Team rules](#team-rules)):
 
 | Command | Does |
 | --- | --- |
-| `/self-approve <reason>` | Records a self-review exception and opens the Review gate. Only for the ticket's reviewer who is also its assignee (or who opened the pull request), or for an administrator. The reason is required |
+| `/approve` | The ticket's reviewer approves (same as the Approve button). Doesn't count if the reviewer is also the assignee |
+| `/self-approve <reason>` | Records a self-review exception and opens the Review gate. Only for a reviewer who is also the assignee, or for an administrator. The reason is required |
 
 Reviewers are shown at the bottom of the ticket, in the 🤖 line the bot maintains.
 
@@ -144,9 +150,10 @@ always match the column.
 ## What the checks require before merging
 
 - **Checks** passed (types, tests, build: see [Testing](Testing-and-checks)), and
-- **Review gate** passed: the ticket's reviewer approved the **latest** commit
-  (or a `/self-approve` exception was recorded), and nobody on the ticket's
-  reviewer list has requested changes.
+- **Review gate** passed: a reviewer who isn't the assignee approved the
+  **latest** commit (Approve button or `/approve`), or a `/self-approve`
+  exception was recorded, and nobody on the ticket's reviewer list has
+  requested changes.
 - New commits after an approval need a fresh approval.
 
 Repository administrators can bypass these checks, and GitHub logs every bypass.
