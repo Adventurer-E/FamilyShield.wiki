@@ -68,14 +68,22 @@ git switch ticket/12-show-last-payment-date     # the name from the bot's commen
 
 ### 3. Make the change
 
+Please always make changes on a branch. Refrain from making changes directly on `main`!
+
 Use the [screen guides](Screen-by-screen) to find the files. Save your work
 often with commits:
 
 ```bash
 git add .
 git commit -m "Show the last payment date on Repay"
+```
+
+When you believe the ticket is almost done, or you want to check your result visually on a deployed version, run
+
+```bash
 git push
 ```
+This will trigger a PR (pull request, as described in 4.) and a deployment.
 
 Run `npm run check` before the next step.
 
