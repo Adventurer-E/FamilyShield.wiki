@@ -51,23 +51,52 @@ account), so it needs a token of yours.
 Without this step everything still works through labels and commands; only the
 board columns won't follow along.
 
-## 4. Protect `main`
+## 3b. Turn on AI wiki updates
 
-**Settings → Branches → Add branch ruleset** (or **Add classic branch
-protection rule**) for `main`:
+After every merge, Claude reads the change and updates the affected wiki pages
+(`.github/workflows/wiki-sync.yml`).
 
-- ✅ Require a pull request before merging
-  - Required approvals: **1**
-  - ✅ Dismiss stale pull request approvals when new commits are pushed
-  - ✅ Require approval of the most recent reviewable push
-- ✅ Require status checks to pass: add **Checks** and **Review gate**
-- ✅ Require conversation resolution before merging
-- ✅ Do not allow bypassing the above settings (applies to admins too)
-- ✅ Block force pushes · ✅ Restrict deletions
+1. Create an API key at [platform.claude.com](https://platform.claude.com) (an
+   Anthropic account with billing). Each merge is one request; cost depends on
+   the size of the change.
+2. **Settings → Secrets and variables → Actions → Secrets → New repository
+   secret**: name `ANTHROPIC_API_KEY`, value = the key.
+3. Optional, **Variables** tab: `WIKI_AI_MODEL` to choose the model (default
+   `claude-sonnet-5-5`).
 
-> ⚠️ With these rules **someone other than the author must approve every
-> pull request**. Add at least one teammate (step 1) first, or you won't be
-> able to merge anything yourself.
+Without the key, merges get a comment saying the wiki update is off; nothing else changes.
+To re-run it for a past pull request: **Actions → Wiki sync (AI) → Run workflow** with its number.
+
+## 4. Protect `main` (rules in principle, exceptions allowed)
+
+The team rules (see [Team workflow](Team-workflow#team-rules)) hold **in
+principle**: exceptions are allowed in emergencies or for administrators, and
+always recorded. Set the ruleset up so it guides people without locking anyone out.
+
+**Settings → Rules → Rulesets → New ruleset → New branch ruleset**:
+
+- Name: `main`, Enforcement: **Active**, Target: **Include default branch**
+- **Bypass list → Add bypass → Repository admin**, mode **Always allow**
+- ✅ **Require a pull request before merging**
+  - Required approvals: **0**. The **Review gate** check enforces the
+    reviewer's approval instead, because it understands `/self-approve`
+    exceptions and GitHub's own approval count doesn't
+  - ✅ Require conversation resolution before merging
+- ✅ **Require status checks to pass**: add **Checks** and **Review gate**
+- ✅ **Block force pushes** · ✅ **Restrict deletions**
+
+What this does:
+
+| Situation | Result |
+| --- | --- |
+| Normal work | Ticket branch → pull request → reviewer approves → reviewer merges |
+| Author reviewing their own work (emergency) | `/self-approve <reason>` on the pull request; the Review gate turns green and the exception is recorded |
+| Administrator pushes to `main` or merges early | Allowed. GitHub asks them to confirm the bypass and logs it under **Rules → Insights**; the bot also opens a `rule exception` issue for direct pushes |
+| Non-admin needs to push to `main` in an emergency | Blocked by this ruleset. Ask an administrator to push it, or, if your team prefers, also add the **Write** role to the bypass list. Then anyone can bypass after confirming, and every bypass is logged and recorded |
+
+> Prefer no technical guard at all? Leave the ruleset out. The rules stay
+> written here, and the bot still records direct pushes, self-approvals and
+> merges by non-reviewers.
 
 Also, under **Settings → General → Pull Requests**: ✅ **Automatically delete
 head branches**, so merged ticket branches disappear.
@@ -83,8 +112,10 @@ This serves the live site and the per-pull-request previews.
 | --- | --- |
 | `.github/workflows/ci.yml` | **Checks**: type-check, tests, automation tests, build |
 | `.github/workflows/review-gate.yml` | **Review gate**: passes once the ticket's reviewer approved |
-| `.github/workflows/tickets.yml` | Ticket commands, status labels and board column, branch per ticket, review requests, merge reminder, board sync every 10 min |
+| `.github/workflows/tickets.yml` | Ticket commands, status labels and board column, branch per ticket, review requests, merge reminder, `/self-approve` exceptions, direct-push records, board sync every 10 min |
+| `.github/workflows/wiki-sync.yml` | After a merge, Claude updates the affected wiki pages and comments with links |
 | `.github/workflows/pages.yml` | Deploys the live site from `main`, and a preview per pull request |
 | `.github/scripts/tickets.cjs` | The ticket logic (tested by `tickets.test.cjs`) |
+| `.github/scripts/wiki-ai.cjs` | The AI wiki update (tested by `wiki-ai.test.cjs`) |
 | `.github/ISSUE_TEMPLATE/task.yml` | The ticket form |
 | `.github/pull_request_template.md` | The pull request description template |

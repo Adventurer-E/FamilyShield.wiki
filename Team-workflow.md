@@ -23,7 +23,15 @@ through five columns, mostly by itself:
 | **Author** | The person assigned to the ticket | Writes the change on the ticket's branch and opens the pull request |
 | **Reviewer** | Named on the ticket | Reads the pull request, asks for changes or approves, **then merges it** |
 
-You can't review your own work, so the reviewer must be someone else.
+### Team rules
+
+These are rules **in principle**. GitHub doesn't hard-block the exceptions, but every exception is recorded with a reason.
+
+| Rule | Exception, only in an emergency or other extenuating circumstances, or as a repository administrator |
+| --- | --- |
+| **The reviewer is not the author.** Someone else reviews your work | The author-reviewer comments `/self-approve <reason>` on the pull request. GitHub itself never lets authors click *Approve* on their own pull request, so this is the only way. The reason is posted on the pull request, which gets the `rule exception` label, and the Review gate turns green |
+| **Work happens on branches; nobody pushes to `main` directly.** Every change goes ticket → branch → pull request → review | Push to `main` directly. The bot opens a `rule exception` issue listing the commits, assigned to you: reply with the reason, then close it. If it was a mistake, revert it through a normal ticket |
+| **The ticket's reviewer merges** | Someone else merges. The bot labels the pull request `merge rule broken` and leaves a reminder |
 
 ## Step by step
 
@@ -94,6 +102,17 @@ branch is deleted, and the live site updates a couple of minutes later.
 > clicks the button, so if someone else merges, the bot labels the pull request
 > `merge rule broken` and leaves a friendly reminder.
 
+### 7. The wiki updates itself (AI)
+
+Right after the merge, **Claude** (AI) reads what changed and updates the wiki
+pages it affects, and only those. A comment on the pull request lists each
+updated page with a link and the reason. Please skim them: AI can be wrong. Every
+edit is in the wiki's **History** and can be reverted there.
+
+- Nothing to update (a refactor, a test)? The comment says so.
+- Don't want it for a pull request? Add the **`skip-wiki`** label before merging.
+- You can still edit the wiki by hand at any time.
+
 ## Ticket commands
 
 Write these as a comment on the **ticket** (not on the pull request):
@@ -108,6 +127,12 @@ Write these as a comment on the **ticket** (not on the pull request):
 | `/status icebox` (or `in progress`, `under review`, `reviewed`) | Set the column by hand |
 | `/help` | List the commands |
 
+On a **pull request** (exceptions only, see [Team rules](#team-rules)):
+
+| Command | Does |
+| --- | --- |
+| `/self-approve <reason>` | Records a self-review exception and opens the Review gate. Only for the ticket's reviewer who is also the author, or for an administrator. The reason is required |
+
 Reviewers are shown at the bottom of the ticket, in the 🤖 line the bot maintains.
 
 ## The board
@@ -118,11 +143,13 @@ minutes and does the same things the commands do (e.g. dragging to In
 progress creates the branch). Labels like `status: in progress` on the ticket
 always match the column.
 
-## Rules that GitHub enforces on `main`
+## What the checks require before merging
 
-- Nobody pushes to `main` directly. Every change arrives through a pull request.
-- A pull request can only be merged when:
-  - **Checks** passed (types, tests, build: see [Testing](Testing-and-checks)), and
-  - **Review gate** passed: the ticket's reviewer approved, and nobody on the
-    ticket's reviewer list requested changes.
-- New commits after an approval cancel the approval; the reviewer looks again.
+- **Checks** passed (types, tests, build: see [Testing](Testing-and-checks)), and
+- **Review gate** passed: the ticket's reviewer approved the **latest** commit
+  (or a `/self-approve` exception was recorded), and nobody on the ticket's
+  reviewer list has requested changes.
+- New commits after an approval need a fresh approval.
+
+Repository administrators can bypass these checks, and GitHub logs every bypass.
+See [Team rules](#team-rules) for when that's acceptable.
