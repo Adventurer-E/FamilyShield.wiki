@@ -107,17 +107,6 @@ branch is deleted, and the live site updates a couple of minutes later.
 > clicks the button, so if someone else merges, the bot labels the pull request
 > `merge rule broken` and leaves a friendly reminder.
 
-### 7. The wiki updates itself (AI)
-
-Right after the merge, **Claude** (AI) reads what changed and updates the wiki
-pages it affects, and only those. A comment on the pull request lists each
-updated page with a link and the reason. Please skim them: AI can be wrong. Every
-edit is in the wiki's **History** and can be reverted there.
-
-- Nothing to update (a refactor, a test)? The comment says so.
-- Don't want it for a pull request? Add the **`skip-wiki`** label before merging.
-- You can still edit the wiki by hand at any time.
-
 ## Ticket commands
 
 Write these as a comment on the **ticket** (not on the pull request):

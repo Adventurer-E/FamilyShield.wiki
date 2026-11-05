@@ -1,6 +1,6 @@
 # FamilyShield developer guide
 
-> This guide describes the code on the `main` branch. After every merge, an AI step updates the affected pages and lists them in a comment on the pull request. Please skim those, and fix anything by hand: anyone with write access can edit the wiki.
+> This guide describes the code on the `main` branch. If you change how something works, update the matching page here: anyone with write access can edit the wiki.
 
 Welcome! These guides assume you're new to web development. You don't need to
 know React, TypeScript, front-end, back-end or this codebase yet. Read them in
