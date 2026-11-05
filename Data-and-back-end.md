@@ -9,7 +9,7 @@ the idea.
 
 | Kind | Files | Who edits |
 | --- | --- | --- |
-| **Setup**: the world the app runs in | `settings.csv` (fee, limits, terms, points), `people.csv`, `circles.csv`, `rewards.csv`, `auto_replies.csv` | You, by hand |
+| **Setup**: the world the app runs in | `settings.csv` (fee, limits, terms, request defaults, lender offer amounts, points), `people.csv`, `circles.csv`, `reasons.csv`, `rewards.csv`, `auto_replies.csv`, `example_transactions.csv` | You, by hand |
 | **Activity**: what people did | `loans.csv`, `offers.csv`, `agreements.csv`, `installments.csv`, `installment_splits.csv`, `points_log.csv`, `pauses.csv`, `pause_answers.csv`, `claimed_rewards.csv`, `transactions.csv` | The app (you can too) |
 
 ### Shared state vs. your copy

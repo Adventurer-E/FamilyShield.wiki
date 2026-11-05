@@ -22,7 +22,7 @@ the FamilyShield card, which is the bank's doorway into our module.
 | **Balance** ($4,328.50) | `balance-amount` | `opening_balance` in `people.csv` **plus** every row for this person in `transactions.csv` (calculated by `account()` in `packages/service/src/service.ts`) |
 | Transfer / Pay bills / Deposit / Insights | the list inside `<nav className="quick">` | — (decorative) |
 | **FamilyShield card** | `fs-entry` button | Subtitle chosen by `entrySubtitle()` at the top of `BankHome.tsx`, from the person's loan and family requests |
-| Recent transactions | `transactions` list | FamilyShield rows come from `transactions.csv`; Corner Grocery etc. are fixed examples in `BASE_TRANSACTIONS` |
+| Recent transactions | `transactions` list | FamilyShield rows come from `transactions.csv`; Corner Grocery etc. come from `data/example_transactions.csv` (examples only, not counted in the balance). Both arrive through `account()` in `packages/service/src/service.ts` |
 | Home / Accounts / Cards / More | `<nav className="tabs">` | — (decorative) |
 
 ## The FamilyShield card's subtitle
@@ -38,7 +38,8 @@ the FamilyShield card, which is the bank's doorway into our module.
 
 - **Change someone's balance:** edit `opening_balance` in `data/people.csv`.
   Save; it updates on the next refresh.
-- **Change the example transactions:** edit `BASE_TRANSACTIONS` at the top of `BankHome.tsx`.
+- **Change the example transactions:** edit `data/example_transactions.csv`
+  (`id`, `date` as `YYYY-MM-DD`, `name`, `category`, `amount` with + in and − out). No code.
 - **Reword the FamilyShield card:** edit the strings in `entrySubtitle()`.
 - **Change the bank's colors:** the variables at the top of `styles.css`
   (`--navy` is the bank's blue, `--fs` is the FamilyShield teal used on the card).

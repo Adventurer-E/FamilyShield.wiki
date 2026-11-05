@@ -14,11 +14,11 @@ to repay, then sends it to their trusted circle.
 | Part | Code (in `Request.tsx`) | Data / rule |
 | --- | --- | --- |
 | Step bar "Step 1 of 4 · Request" | `<Screen … step={1}>` | Step names in `STEP_LABELS`, `packages/sdk/src/ui/kit.tsx` |
-| **What happened?** chips (Car repair, Medical bill…) | the `REASONS` list at the top of the file | Each reason also has a `template`, the text pre-filled in "What it's for" |
-| **How much do you need?** − $1,500 + | the `fs-stepper` block | `min_request`, `max_request`, `request_step` in `data/settings.csv` |
+| **What happened?** chips (Car repair, Medical bill…) | `REASONS`, read from `data.config.reasons` | `data/reasons.csv`: one row per chip, in order. Each has a `label` and a `template`, the text pre-filled in "What it's for" |
+| **How much do you need?** − $1,500 + | the `fs-stepper` block | Starts at `default_request`; limits from `min_request`, `max_request`, `request_step`, all in `data/settings.csv` |
 | "In steps of $250, from $500 to $5,000" | below the stepper | same settings |
-| **What it's for** text box | `<textarea id="fs-purpose">` | Pre-filled from `REASONS`; once the user types, it stops changing |
-| **Preferred repayment** (6 / 10 / 12 months, $/month) | `rules.terms.map(...)` | `terms_months` in `settings.csv`. The monthly amount **includes the fee**: `estimateMonthly()` in `packages/core/src/selectors.ts` |
+| **What it's for** text box | `<textarea id="fs-purpose">` | Pre-filled from the reason's `template` in `reasons.csv`; once the user types, it stops changing. What they send is saved as `purpose` in `loans.csv` |
+| **Preferred repayment** (6 / 10 / 12 months, $/month) | `rules.terms.map(...)` | `terms_months` in `settings.csv`; the one selected at first is `default_term_months`. The monthly amount **includes the fee**: `estimateMonthly()` in `packages/core/src/selectors.ts` |
 | Grey privacy note with the fee | `<Notice>` | `fee_rate_percent` in `settings.csv`; `feeFor()` in `packages/core/src/config.ts` |
 | **Send to my trusted circle** | `send()` | see below |
 
@@ -38,13 +38,18 @@ If a check fails (say, an amount out of range), the error message from
 
 ## Common changes
 
-- **Add a reason** (e.g. "Home repair"):
-  1. Add `{ id: 'home', label: 'Home repair', template: '…' }` to `REASONS` in `Request.tsx`.
+- **Reword, reorder or hide a reason:** edit `label` or `template` in
+  `data/reasons.csv`, move its row, or delete it. No code. Lenders see the same
+  label. Keep the `id` (`car`, `medical`, `job` or `other`), because loans
+  already in `loans.csv` refer to it.
+- **Add a new kind of reason** (e.g. "Home repair"):
+  1. Add a row `home,Home repair,…` to `data/reasons.csv`.
   2. Add `'home'` to the `Reason` type in `packages/core/src/types.ts`.
   3. Add `'home'` to `REASONS` in `packages/core/src/loan.ts` and in `packages/service/src/database.ts`.
-  4. Add a label for lenders in `REASON_LABEL` in `packages/sdk/src/ui/screens/Lender.tsx`.
+  4. Optionally add it to `DEFAULT_REASONS` in `packages/core/src/reasons.ts` (used only if `reasons.csv` is missing).
   5. Run `npm run check`. Type errors will point at anything you missed.
-- **Change the default amount ($1,500) or term (10 months):** the two
-  `useState(...)` lines near the top of `Request`.
+- **Change the default amount ($1,500) or term (10 months):** `default_request`
+  and `default_term_months` in `data/settings.csv`, no code. The amount must be
+  between `min_request` and `max_request`, and the term one of `terms_months`.
 - **Change limits, step or terms:** `data/settings.csv`, no code.
 - **Reword the privacy note:** the text inside `<Notice>`.

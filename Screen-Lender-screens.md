@@ -29,9 +29,9 @@ reaches the screen. Never rely on the screen to hide private data.
 
 | Part | Code | Data |
 | --- | --- | --- |
-| Alex Chen, "Car repair" tag, $1,500, purpose | `RequestSummary` | `loans.csv`; tag text from `REASON_LABEL` |
+| Alex Chen, "Car repair" tag, $1,500, purpose | `RequestSummary` | `loans.csv`; tag text is the reason's `label` in `data/reasons.csv` |
 | "Alex would like to repay over 10 months, interest-free." | `RequestSummary` | `months` |
-| Amount chips $250 / $500 / $1,000 / The full $1,500 | `presets` in `Respond` | Fixed in code; the "full" chip appears for requests over $1,000 |
+| Amount chips $250 / $500 / $1,000 / The full $1,500 | `presets` in `Respond` | `lender_offer_amounts` in `data/settings.csv`; only amounts up to the request show, and the "full" chip appears when the request is larger than all of them |
 | Note box | `<textarea id="fs-note">` | saved in `note` (max 280 characters) |
 | **Offer $1,000 privately** / **Not this time** | `api.respond(...)` → `respondToRequest` in `core/src/loan.ts` | `offers.csv` row: `status`, `amount`, `note`, `responded_at` |
 | Mint "You offered $1,000" card | after answering | — |
@@ -48,8 +48,8 @@ reaches the screen. Never rely on the screen to hide private data.
 
 ## Common changes
 
-- **Different amount chips:** edit `presets` in `Respond` (amounts are in
-  cents: `50_000` = $500).
+- **Different amount chips:** edit `lender_offer_amounts` in
+  `data/settings.csv`, in dollars separated by `|` (e.g. `100|250|500`). No code.
 - **Reword the privacy note:** search `Your answer is private` in `Lender.tsx`.
 - **Show lenders the borrower's next due date on the hub:** extend
   `incomingStatus()` in `Hub.tsx`. The data is already in `loan.schedule`.
