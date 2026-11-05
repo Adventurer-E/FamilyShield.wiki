@@ -6,7 +6,8 @@ flipped by the account that owns the repository. Do these once, in order.
 ## 1. Add your teammates
 
 **Settings → Collaborators → Add people**, with the **Write** role. Everyone who
-creates tickets, works on branches or reviews needs this.
+creates tickets, works on branches or reviews needs this. With it, everyone can
+open every ticket, assign it, change the assignee or assign themselves.
 
 ## 2. Create the Kanban board
 
@@ -90,7 +91,7 @@ What this does:
 | Situation | Result |
 | --- | --- |
 | Normal work | Ticket branch → pull request → reviewer approves → reviewer merges |
-| Author reviewing their own work (emergency) | `/self-approve <reason>` on the pull request; the Review gate turns green and the exception is recorded |
+| Assignee also reviewing the work (emergency) | `/self-approve <reason>` on the pull request; the Review gate turns green and the exception is recorded |
 | Administrator pushes to `main` or merges early | Allowed. GitHub asks them to confirm the bypass and logs it under **Rules → Insights**; the bot also opens a `rule exception` issue for direct pushes |
 | Non-admin needs to push to `main` in an emergency | Blocked by this ruleset. Ask an administrator to push it, or, if your team prefers, also add the **Write** role to the bypass list. Then anyone can bypass after confirming, and every bypass is logged and recorded |
 

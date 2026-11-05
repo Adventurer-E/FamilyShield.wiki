@@ -20,8 +20,12 @@ through five columns, mostly by itself:
 
 | Role | Who | Does |
 | --- | --- | --- |
-| **Author** | The person assigned to the ticket | Writes the change on the ticket's branch and opens the pull request |
+| **Assignee** | Whoever is assigned to the ticket: set when it's created, or later | Writes the change on the ticket's branch and opens the pull request |
 | **Reviewer** | Named on the ticket | Reads the pull request, asks for changes or approves, **then merges it** |
+
+**Who created a ticket doesn't matter.** Everyone can open every ticket, assign
+it, change the assignee or assign themselves. A ticket can start unassigned and
+pick up an assignee whenever someone takes it.
 
 ### Team rules
 
@@ -29,7 +33,7 @@ These are rules **in principle**. GitHub doesn't hard-block the exceptions, but 
 
 | Rule | Exception, only in an emergency or other extenuating circumstances, or as a repository administrator |
 | --- | --- |
-| **The reviewer is not the author.** Someone else reviews your work | The author-reviewer comments `/self-approve <reason>` on the pull request. GitHub itself never lets authors click *Approve* on their own pull request, so this is the only way. The reason is posted on the pull request, which gets the `rule exception` label, and the Review gate turns green |
+| **The reviewer is not the assignee.** Someone other than the person doing the work reviews it | The assignee-reviewer comments `/self-approve <reason>` on the pull request. The reason is posted on the pull request, which gets the `rule exception` label, and the Review gate turns green. (`/self-approve` also helps when a reviewer opened the pull request for someone else: GitHub never lets whoever opened a pull request click *Approve* on it) |
 | **Work happens on branches; nobody pushes to `main` directly.** Every change goes ticket → branch → pull request → review | Push to `main` directly. The bot opens a `rule exception` issue listing the commits, assigned to you: reply with the reason, then close it. If it was a mistake, revert it through a normal ticket |
 | **The ticket's reviewer merges** | Someone else merges. The bot labels the pull request `merge rule broken` and leaves a reminder |
 
@@ -37,9 +41,10 @@ These are rules **in principle**. GitHub doesn't hard-block the exceptions, but 
 
 ### 1. Create a ticket
 
-**Issues → New issue → Task.** Fill in *What and why* and *Done when*. Name a
-reviewer if you know who; otherwise leave it empty. The bot adds the ticket to
-the board in **Icebox** and replies with the list of commands.
+**Issues → New issue → Task.** Fill in *What and why* and *Done when*.
+**Assignee** and **Reviewer** are optional: fill them in if you know who,
+otherwise leave them empty. Anyone can set them later. The bot adds the ticket
+to the board in **Icebox** and replies with the list of commands.
 
 ### 2. Pick it up
 
@@ -49,8 +54,8 @@ On the ticket, comment:
 /start
 ```
 
-You're assigned (if nobody was), the card moves to **In progress**, and the bot
-replies with your branch name. On your computer:
+You're assigned (if nobody was; to take over from someone, comment `/reassign me`),
+the card moves to **In progress**, and the bot replies with your branch name. On your computer:
 
 ```bash
 git fetch origin
@@ -89,7 +94,7 @@ Click it, fill in the template (keep the `Closes #12` line), and click
 Open the pull request → **Files changed**. Leave comments on lines, try the
 preview link, then **Review changes** →
 
-- **Request changes**: the ticket goes back to **In progress** and the author is told.
+- **Request changes**: the ticket goes back to **In progress** and the assignee is told.
 - **Approve**: the ticket moves to **Reviewed**.
 
 ### 6. Merge (reviewer)
@@ -120,7 +125,9 @@ Write these as a comment on the **ticket** (not on the pull request):
 | Command | Does |
 | --- | --- |
 | `/start` | Move to In progress, assign you if nobody is, create the branch |
-| `/assign me` · `/assign @ann` · `/unassign @ann` | Change who works on it (or use **Assignees** on the right) |
+| `/assign me` · `/assign @ann` | Add an assignee (or use **Assignees** on the right) |
+| `/reassign @ann` · `/reassign me` | Hand the ticket to someone else (replaces the current assignee) |
+| `/unassign me` · `/unassign @ann` | Remove an assignee |
 | `/review` or `/reviewer me` | Make yourself the reviewer |
 | `/reviewer @ann` | Add a reviewer (several: `/reviewer @ann @bo`) |
 | `/reviewer remove @ann` · `/reviewer clear` | Remove a reviewer, or all |
@@ -131,7 +138,7 @@ On a **pull request** (exceptions only, see [Team rules](#team-rules)):
 
 | Command | Does |
 | --- | --- |
-| `/self-approve <reason>` | Records a self-review exception and opens the Review gate. Only for the ticket's reviewer who is also the author, or for an administrator. The reason is required |
+| `/self-approve <reason>` | Records a self-review exception and opens the Review gate. Only for the ticket's reviewer who is also its assignee (or who opened the pull request), or for an administrator. The reason is required |
 
 Reviewers are shown at the bottom of the ticket, in the 🤖 line the bot maintains.
 
