@@ -9,6 +9,13 @@ flipped by the account that owns the repository. Do these once, in order.
 creates tickets, works on branches or reviews needs this. With it, everyone can
 open every ticket, assign it, change the assignee or assign themselves.
 
+Then add each person to the ticket form's **Assignee** and **Reviewer** choice
+lists. GitHub forms can't fill these lists automatically. In
+`.github/ISSUE_TEMPLATE/task.yml`, add a line `- '@their-github-name'` under
+`options:` in **both** lists, through a normal ticket and pull request. People who
+aren't in the lists yet can still be assigned with `/assign @name` and
+`/reviewer @name`.
+
 ## 2. Create the Kanban board
 
 GitHub boards ("Projects") belong to your account, not to the repository.

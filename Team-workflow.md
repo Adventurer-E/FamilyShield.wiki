@@ -41,10 +41,12 @@ These are rules **in principle**. GitHub doesn't hard-block the exceptions, but 
 
 ### 1. Create a ticket
 
-**Issues → New issue → Task.** Fill in *What and why* and *Done when*.
-**Assignee** and **Reviewer** are optional: fill them in if you know who,
-otherwise leave them empty. Anyone can set them later. The bot adds the ticket
-to the board in **Icebox** and replies with the list of commands.
+**Issues → New issue → Task.** Describe *What and why*, then pick an
+**Assignee** and a **Reviewer** from the lists, or leave them on **Nobody yet
+(decide later)**. Anyone can set or change them later. The bot adds the
+ticket to the board in **Icebox** and replies with the list of commands.
+
+> Someone missing from the lists? See [GitHub setup](GitHub-setup#1-add-your-teammates).
 
 ### 2. Pick it up
 
