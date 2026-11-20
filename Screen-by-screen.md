@@ -14,6 +14,7 @@ Each page below shows one screen, then explains **which file draws it**,
 | <img src="https://raw.githubusercontent.com/wiki/Adventurer-E/FamilyShield/images/repay.png" width="80"> | [Step 4 · Repay & earn](Screen-Repay-and-earn) | Payments, pause, points, rewards list | `packages/sdk/src/ui/screens/Repay.tsx` |
 | <img src="https://raw.githubusercontent.com/wiki/Adventurer-E/FamilyShield/images/reward.png" width="80"> | [Partner reward](Screen-Partner-reward) | One unlocked partner offer and its code | `packages/sdk/src/ui/screens/Reward.tsx` |
 | <img src="https://raw.githubusercontent.com/wiki/Adventurer-E/FamilyShield/images/lender-respond.png" width="80"> | [Lender screens](Screen-Lender-screens) | What Mom sees: answer a request, sign, approve a pause, follow repayments | `packages/sdk/src/ui/screens/Lender.tsx` |
+| | [Trusted circle](Screen-Trusted-circle) | See, add, rename and remove the people a request goes to | `packages/sdk/src/ui/screens/Circle.tsx` |
 
 ## Pieces every FamilyShield screen shares
 

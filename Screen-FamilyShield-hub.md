@@ -18,7 +18,7 @@ It changes depending on what's going on for the signed-in person.
 | Mint card: "Get support from your trusted circle." + **Start a request** | You have no open request | the `<section className="fs-card soft">` block | — |
 | **Your family's requests** list | Someone asked you for help | the `incoming.map(...)` block; each line's text comes from `incomingStatus()` | `incoming` |
 | "Action" badge | That request needs you (reply, sign, or pause approval) | `incomingStatus()` returns `action: true` | — |
-| Trusted circle | Always | the `Avatar` row | `circles.csv` (+ `nickname`) |
+| Trusted circle | Always | `TrustedCircle` in `Home.tsx`; tap it to open the [Trusted circle](Screen-Trusted-circle) screen | `circles.csv` (+ `nickname`) |
 | Private offers / Agreements & repayment | You have a request or loan | two `fs-list-btn` buttons | `myLoan` |
 | Family points | Your loan has points | last `<section>` | `points` in `loans.csv` |
 
@@ -38,4 +38,6 @@ then shows the right step for the loan's real status:
 - **Reword the welcome card:** edit the text in the `fs-card soft` section.
 - **Change the "Your family's requests" status lines** (e.g. "Asked for your help"): edit `incomingStatus()`.
 - **Hide the points card until there are points:** it already checks `myLoan.points > 0`; change that condition.
-- **Who's in the trusted circle:** `data/circles.csv`, not code.
+- **Who's in the trusted circle:** users manage it on the
+  [Trusted circle](Screen-Trusted-circle) screen. The circles everyone starts
+  with are in `data/circles.csv`.

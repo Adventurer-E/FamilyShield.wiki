@@ -16,6 +16,7 @@
 - [[4 · Repay & earn|Screen-Repay-and-earn]]
 - [[Partner reward|Screen-Partner-reward]]
 - [[Lender screens|Screen-Lender-screens]]
+- [[Trusted circle|Screen-Trusted-circle]]
 
 **Go deeper**
 - [[Data and back-end|Data-and-back-end]]
